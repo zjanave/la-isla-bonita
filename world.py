@@ -48,7 +48,7 @@ class World:
         
         self.texture_manager = TextureManager(self.tile_size)
         
-        self.player = Player(50, 100, 100, 100)
+        self.player = Player(250, 300, 100, 100, self.tile_map, self.tile_size)
         
     
     def update(self, dt, player_going_up, player_going_down, player_going_right, player_going_left):
