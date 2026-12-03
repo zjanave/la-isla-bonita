@@ -9,28 +9,28 @@ class Direction(Enum):
     RIGHT = 1
 
 class Animal:
-    def __init__(self, x, y, width, height, speed):
-        self.location = (x, y)
+    def __init__(self, width, height, speed, tile_map, tile_size):
         self.target = None
         self.direction = Direction.LEFT
         self.width = width
         self.height = height
         self.speed = speed
+        self.location = self.generate_random_location(tile_map, tile_size)
         
     def update(self, delta_time, tile_map, tile_size):
         if self.target is None:
-            self.generate_target(tile_map, tile_size)
+            self.target = self.generate_random_location(tile_map, tile_size)
         self.move_to_target()
         if self.location == self.target:
             self.target = None
             
-    def generate_target(self, tile_map, tile_size):
+    def generate_random_location(self, tile_map, tile_size):
         rand_x = random.randrange(len(tile_map[0]) * tile_size)
         rand_y = random.randrange(len(tile_map) * tile_size)
         while not self.is_target_allowed(rand_x, rand_y, tile_map, tile_size):
             rand_x = random.randrange(len(tile_map[0]) * tile_size)
             rand_y = random.randrange(len(tile_map) * tile_size)
-        self.target = rand_x, rand_y
+        return rand_x, rand_y
         
     def move_to_target(self):
         vecLocation = pygame.Vector2(self.location)
@@ -47,7 +47,6 @@ class Animal:
                 return False
         return True
 
-    
     def is_point_in_good_tile(self, x, y, tile_map, tile_size):
         row_idx = int(y // tile_size)
         col_idx = int(x // tile_size)

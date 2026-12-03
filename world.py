@@ -52,7 +52,12 @@ class World:
         self.player = Player(250, 300, 100, 100, self.tile_map, self.tile_size)
 
         self.animals = [
-            Animal(200, 400, 64, 64, 1)
+            Animal(64, 64, 0.8, self.tile_map, self.tile_size),
+            Animal(64, 64, 0.8, self.tile_map, self.tile_size),
+            Animal(64, 64, 1, self.tile_map, self.tile_size),
+            Animal(64, 64, 1, self.tile_map, self.tile_size),
+            Animal(64, 64, 1.2, self.tile_map, self.tile_size),
+            Animal(64, 64, 1.2, self.tile_map, self.tile_size),
         ]
         
     def update(self, dt, player_going_up, player_going_down, player_going_right, player_going_left):
