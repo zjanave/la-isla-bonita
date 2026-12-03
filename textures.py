@@ -21,6 +21,8 @@ class TextureManager:
             #ObjectType.CARTOON_BERG: self._load_texture("assets/objects/cartoon_berg.png", OBJECT_SIZES[ObjectType.CARTOON_BERG], False, False),
         }
         
+        self.player_texture = self._load_texture("assets/player/player_front.png", (80, 80), False, False)
+        
     def get_tile_texture(self, tile_type):
         return self.tile_textures.get(tile_type)
     

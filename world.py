@@ -75,7 +75,9 @@ class World:
             texture = self.texture_manager.get_object_texture(obj.obj_type)
             screen.blit(texture, (obj.x, obj.y))
             
-        pygame.draw.rect(screen, (0, 0, 0), (self.player.x, self.player.y, self.player.width, self.player.height))
+        player_texture = self.texture_manager.player_texture
+        #pygame.draw.rect(screen, (0, 0, 0), (self.player.x, self.player.y, self.player.width, self.player.height))
+        screen.blit(player_texture, (self.player.x, self.player.y))
         
         for animal in self.animals:
             #texture = self.texture_manager.get_object_texture(anim.anim_type)
