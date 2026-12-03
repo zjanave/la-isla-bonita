@@ -38,11 +38,15 @@ class World:
 ]
         #极
         self.objects = [
-            Object(ObjectType.STONE_0, 320, 280),
             Object(ObjectType.STONE_0, 270, 270),
             Object(ObjectType.TREE_0, 250, 350),
             Object(ObjectType.TREE_0, 290, 240),
-            Object(ObjectType.TREE_0, 180, 140),
+            Object(ObjectType.STONE_0, 310, 290),
+            Object(ObjectType.TREE_0, 320, 255),
+            Object(ObjectType.TREE_0, 390, 235),
+            Object(ObjectType.TREE_0, 580, 365),
+            Object(ObjectType.TREE_0, 600, 425),
+            Object(ObjectType.TREE_0, 565, 400),
             #Object(ObjectType.CARTOON_BERG, 310, 207),
             #Object(ObjectType.CARTOON_BERG, 200, 207),
         ]
