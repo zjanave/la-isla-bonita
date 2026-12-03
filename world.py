@@ -52,7 +52,7 @@ class World:
         self.player = Player(250, 300, 100, 100, self.tile_map, self.tile_size)
 
         self.animals = [
-            Animal(200, 400)
+            Animal(200, 400, 50, 50, 10)
         ]
         
     def update(self, dt, player_going_up, player_going_down, player_going_right, player_going_left):
@@ -81,7 +81,7 @@ class World:
             #texture = self.texture_manager.get_object_texture(anim.anim_type)
             #screen.blit(texture, (anim.x, anim.y))
             animal_x, animal_y = animal.location
-            pygame.draw.rect(screen, (255, 0, 0), (animal_x, animal_y, 50, 50))
+            pygame.draw.rect(screen, (255, 0, 0), (animal_x, animal_y, animal.width, animal.height))
                          
 
                          
