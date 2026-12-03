@@ -1,6 +1,7 @@
 import pygame
 from tiles import TileType
 from objects import ObjectType, Object
+from animal import Animal
 from textures import TextureManager
 from player import Player
 
@@ -42,17 +43,22 @@ class World:
             Object(ObjectType.TREE_0, 250, 350),
             Object(ObjectType.TREE_0, 290, 240),
             Object(ObjectType.TREE_0, 180, 140),
-            Object(ObjectType.CARTOON_BERG, 310, 207),
-            Object(ObjectType.CARTOON_BERG, 200, 207),
+            #Object(ObjectType.CARTOON_BERG, 310, 207),
+            #Object(ObjectType.CARTOON_BERG, 200, 207),
         ]
         
         self.texture_manager = TextureManager(self.tile_size)
         
         self.player = Player(250, 300, 100, 100, self.tile_map, self.tile_size)
+
+        self.animals = [
+            Animal(200, 400)
+        ]
         
-    
     def update(self, dt, player_going_up, player_going_down, player_going_right, player_going_left):
         self.player.update(dt, player_going_up, player_going_down, player_going_right, player_going_left)
+        for animal in self.animals:
+            animal.update(dt, self.tile_map, self.tile_size)
     
     def draw(self, screen):
         row_cnt = len(self.tile_map)
@@ -64,7 +70,18 @@ class World:
                 tile_type = self.tile_map[row_idx][col_idx]
                 tile_texture = self.texture_manager.get_tile_texture(tile_type)
                 screen.blit(tile_texture, (tile_x, tile_y))
+                
         for obj in self.objects:
             texture = self.texture_manager.get_object_texture(obj.obj_type)
             screen.blit(texture, (obj.x, obj.y))
+            
         pygame.draw.rect(screen, (0, 0, 0), (self.player.x, self.player.y, self.player.width, self.player.height))
+        
+        for animal in self.animals:
+            #texture = self.texture_manager.get_object_texture(anim.anim_type)
+            #screen.blit(texture, (anim.x, anim.y))
+            animal_x, animal_y = animal.location
+            pygame.draw.rect(screen, (255, 0, 0), (animal_x, animal_y, 50, 50))
+                         
+
+                         
